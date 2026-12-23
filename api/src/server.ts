@@ -12,6 +12,7 @@ import helmet from 'helmet';
 import jwt from 'jsonwebtoken';
 import { Pool, type PoolClient } from 'pg';
 import { z } from 'zod';
+import { registerMarketplace } from './marketplace.js';
 
 const jwtSecret = process.env.JWT_SECRET || '';
 if (jwtSecret.length < 32) throw new Error('JWT_SECRET must contain at least 32 characters.');
@@ -64,6 +65,8 @@ const fieldSchema = z.object({ name: z.string().trim().min(2).max(120), areaHect
 const cycleSchema = z.object({ fieldId: z.string().uuid(), cropName: z.string().trim().min(2).max(120), variety: z.string().trim().max(120).optional().default(''), season: z.string().trim().min(4).max(40), plantedOn: z.iso.date(), targetHarvestOn: z.iso.date().nullable().optional(), notes: z.string().trim().max(2000).optional().default('') }).refine((value) => !value.targetHarvestOn || value.targetHarvestOn >= value.plantedOn, { path: ['targetHarvestOn'], message: 'Target harvest date cannot be before planting.' });
 const harvestSchema = z.object({ cropCycleId: z.string().uuid(), harvestedOn: z.iso.date(), quantityKg: z.number().positive().max(999_999_999.999), grade: z.enum(['ungraded', 'premium', 'standard', 'processing']).default('ungraded'), storageLocation: z.string().trim().max(160).optional().default(''), notes: z.string().trim().max(2000).optional().default('') });
 const statusSchema = z.object({ status: z.enum(['planned', 'growing', 'harvesting', 'complete', 'cancelled']) });
+
+registerMarketplace(app, () => pool, requireAuth);
 
 app.get('/health', async (_req, res, next) => {
   try { await pool.query('SELECT 1'); res.json({ status: 'ok', database: 'connected' }); }

@@ -1,6 +1,6 @@
 # FarmConnect
 
-FarmConnect tracks fields, crop cycles and harvest lots in a farm workspace. Its agricultural scope was inferred from the portfolio name because the supplied specification ends before this project.
+FarmConnect tracks fields and harvest lots and supports agricultural marketplace listings, orders, counteroffers, delivery records, messages, payments and reviews.
 
 ## Getting started
 
@@ -18,12 +18,16 @@ The API listens on port 3001 by default. Set `VITE_API_URL` in `web/.env` to cha
 - Register a farm workspace and sign in.
 - Record fields and their area and soil type.
 - Plan crop cycles with planting and target harvest dates.
-- Record graded harvest lots and complete crop cycles.
+- Record graded harvest lots and publish them to the marketplace.
+- Reserve quantities on order submission, negotiate terms and record delivery and payment information.
+- Exchange order messages, review completed trades and view completed sales.
 - View field, cycle and harvest totals.
 
 ## Development
 
-Run `npm run build` in both directories and `npm test` in `api`. The API tests use an in-memory PostgreSQL emulator. Run the migration and exercise the workflow against PostgreSQL before production deployment.
+Run `npm run build` in both directories and `npm test` in `api`. With the API running against a disposable PostgreSQL database, run `node scripts/marketplace-check.mjs` from `api` to exercise a complete trade. It creates test accounts and records.
+
+The alpha still lacks the full account and organization workflows, image uploads, notifications, disputes and partial fulfillment described in the master specification. Payments are manual records and do not initiate transfers.
 
 ## License
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Sprout, Wheat, LandPlot, Scale, Plus, LogOut } from 'lucide-react';
 import './style.css';
+import Marketplace from './Marketplace';
 
 const api = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 type RecordData = Record<string, any>;
@@ -51,6 +52,7 @@ function App() {
       <section className="panel"><h2>Fields</h2>{data.fields.length ? data.fields.map(f => <div className="row" key={f.id}><strong>{f.name}</strong><span>{f.area_hectares} ha · {f.soil_type || 'Soil unspecified'}</span></div>) : <p>No fields yet.</p>}</section>
       <section className="panel"><h2>Crop cycles</h2>{data.cycles.length ? data.cycles.map(c => <div className="row" key={c.id}><strong>{c.crop_name} · {c.field_name}</strong><span>{c.season} · {c.status}</span>{!['complete','cancelled'].includes(c.status) && <button className="quiet" onClick={() => complete(c.id)}>Complete</button>}</div>) : <p>No crop cycles yet.</p>}</section>
       <section className="panel"><h2>Recent harvests</h2>{data.harvests.length ? data.harvests.map(h => <div className="row" key={h.id}><strong>{h.crop_name} · {h.quantity_kg} kg</strong><span>{h.lot_code} · {h.grade}</span></div>) : <p>No harvests yet.</p>}</section>
+      <Marketplace call={call} harvests={data.harvests as any}/>
     </>}
   </main>;
 }
