@@ -29,6 +29,10 @@ Run `npm run build` in both directories and `npm test` in `api`. With the API ru
 
 The alpha still lacks the full account and organization workflows, image uploads, notifications, disputes and partial fulfillment described in the master specification. Payments are manual records and do not initiate transfers.
 
+## Interface preview
+
+[View the local interface screenshot](./screenshots/workspace.png). Example data is used where applicable.
+
 ## License
 
 MIT, by Kevin Hakizimana.

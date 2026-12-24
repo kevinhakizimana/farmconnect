@@ -29,6 +29,7 @@ function App() {
     if ('areaHectares' in values) values.areaHectares = Number(values.areaHectares);
     if ('quantityKg' in values) values.quantityKg = Number(values.quantityKg);
     if (values.targetHarvestOn === '') values.targetHarvestOn = null;
+    if (values.countryCode === '') delete values.countryCode;
     try { await call(action, 'POST', values); await refresh(); setForm(null); }
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
@@ -38,7 +39,7 @@ function App() {
   const input = (label: string, name: string, type = 'text', required = true) => <label>{label}<input name={name} type={type} required={required} min={type === 'number' ? '0.001' : undefined} step={type === 'number' ? 'any' : undefined}/></label>;
   return <main><header><div className="brand"><Sprout size={28}/><strong>FarmConnect</strong></div>{data && <button className="quiet" onClick={logout}><LogOut size={17}/> Sign out</button>}</header>
     {error && <p role="alert" className="error">{error}</p>}
-    {loading ? <p>Loading workspace…</p> : !data ? <section className="auth"><div className="eyebrow">FARM MANAGEMENT</div><h1>Grow with a clear plan.</h1><p>Track fields, crop cycles and harvest lots in one workspace.</p><form onSubmit={e => submit(e, `/api/auth/${mode}`)}>
+    {loading ? <p>Loading workspace…</p> : !data ? <section className="auth"><div className="eyebrow">AGRICULTURAL MARKETPLACE</div><h1>Grow with a clear plan.</h1><p>Manage harvests, publish produce and trade with buyers.</p><form onSubmit={e => submit(e, `/api/auth/${mode}`)}>
       {mode === 'register' && <>{input('Your name','name')}{input('Farm name','farmName')}{input('Country code (optional)','countryCode','text',false)}</>}
       {input('Email','email','email')}{input('Password','password','password')}<button disabled={busy}>{mode === 'login' ? 'Sign in' : 'Create workspace'}</button></form><button className="quiet" onClick={() => {setMode(mode === 'login' ? 'register' : 'login'); setError('');}}>{mode === 'login' ? 'Create an account' : 'Already have an account? Sign in'}</button></section> : <>
       <section className="hero"><div className="eyebrow">FARM WORKSPACE</div><h1>{data.farm.name}</h1><p>Field activity and harvest overview</p></section>
